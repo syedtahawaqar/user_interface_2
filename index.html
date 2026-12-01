@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX TITAN-01 | Next-Gen Electric Hyper-GT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dynamic Animated Background Canvas -->
+  <canvas id="bgCanvas" class="bg-canvas"></canvas>
+  <!-- Ambient Automotive Glow -->
+  <div class="carbon-overlay"></div>
+
+  <!-- Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="brand">
+        <span class="brand-sub">APEX</span> MOTORS
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#aerodynamics">Aerodynamics</a></li>
+        <li><a href="#simulator">Simulator</a></li>
+        <li><a href="#customizer">Customizer</a></li>
+        <li><a href="#specs">Specifications</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="btn btn-accent" id="openReserveBtn"><i class="fa-solid fa-gauge-high"></i> Reserve Chassis</button>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="overview">
+    <div class="container hero-layout">
+      <div class="hero-left">
+        <div class="hero-tag"><span class="pulse-amber"></span> LIMITED PRODUCTION • 99 VEHICLES WORLDWIDE</div>
+        <h1 class="hero-title">TITAN-01 <span>HYPER-GT</span></h1>
+        <p class="hero-desc">
+          Silicon-carbide inverter. 1,450 horsepower. Active ground-effect aero. Redefining the physics of road-legal hyper-electric performance.
+        </p>
+
+        <div class="hud-telemetry">
+          <div class="telemetry-item">
+            <span class="val">1.78<small>s</small></span>
+            <span class="lbl">0-100 KM/H</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="val">1,450<small>HP</small></span>
+            <span class="lbl">TRI-MOTOR AWD</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="val">420<small>KM/H</small></span>
+            <span class="lbl">TOP VELOCITY</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="val">850<small>KM</small></span>
+            <span class="lbl">WLTP RANGE</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="#customizer" class="btn btn-accent btn-lg"><i class="fa-solid fa-wand-magic-sparkles"></i> Configure Yours</a>
+          <a href="#simulator" class="btn btn-outline btn-lg"><i class="fa-solid fa-sliders"></i> Range Simulator</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="car-stage" id="carDisplayStage">
+          <div class="stage-glow" id="stageGlow"></div>
+          <div class="car-card-visual">
+            <div class="car-badge" id="selectedColorBadge">Cyber Silver Metallic</div>
+            <div class="vehicle-graphic">
+              <!-- Stylized Vector Silhouette -->
+              <svg viewBox="0 0 800 350" class="car-vector" id="carVectorSvg">
+                <defs>
+                  <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2a2d34" id="gradStart" />
+                    <stop offset="50%" stop-color="#94a3b8" id="gradMid" />
+                    <stop offset="100%" stop-color="#475569" id="gradEnd" />
+                  </linearGradient>
+                </defs>
+                <!-- Ground shadow -->
+                <ellipse cx="400" cy="300" rx="360" ry="25" fill="rgba(0,0,0,0.6)" filter="blur(10px)"/>
+                <!-- Car Body Silhouette -->
+                <path d="M 90 260 L 140 260 C 150 200, 230 200, 240 260 L 560 260 C 570 200, 650 200, 660 260 L 730 260 C 745 255, 755 240, 740 220 L 710 185 C 670 170, 580 150, 520 145 L 390 100 C 310 95, 230 140, 180 180 L 100 215 C 80 225, 75 250, 90 260 Z" fill="url(#bodyGrad)" stroke="#ff5500" stroke-width="2" id="carBodyPath"/>
+                <!-- Cockpit Canopy Glass -->
+                <path d="M 390 105 L 510 148 L 330 150 L 260 175 C 290 140, 340 108, 390 105 Z" fill="#0f172a" opacity="0.85" stroke="#38bdf8" stroke-width="1.5"/>
+                <!-- Wheels with brake calipers -->
+                <circle cx="190" cy="260" r="48" fill="#111" stroke="#333" stroke-width="6"/>
+                <circle cx="190" cy="260" r="28" fill="#222" stroke="#ff5500" stroke-width="3"/>
+                <circle cx="610" cy="260" r="48" fill="#111" stroke="#333" stroke-width="6"/>
+                <circle cx="610" cy="260" r="28" fill="#222" stroke="#ff5500" stroke-width="3"/>
+                <!-- Headlight & Taillight laser glow -->
+                <line x1="85" y1="230" x2="60" y2="235" stroke="#00e5ff" stroke-width="4" filter="drop-shadow(0 0 6px #00e5ff)"/>
+                <line x1="735" y1="230" x2="755" y2="232" stroke="#ff3366" stroke-width="5" filter="drop-shadow(0 0 8px #ff3366)"/>
+              </svg>
+            </div>
+            <div class="aero-flow-lines">
+              <span class="flow-line f1"></span>
+              <span class="flow-line f2"></span>
+              <span class="flow-line f3"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Range & Performance Simulator -->
+  <section class="simulator-section" id="simulator">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="sub-label">TELEMETRY SIMULATOR</span>
+        <h2>Dynamic Dynamics & Thermal Simulator</h2>
+        <p>Calculate cruising efficiency and aero downforce across variable driving velocities.</p>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-controls">
+          <div class="control-box">
+            <div class="control-header">
+              <label for="speedSlider">Cruising Speed</label>
+              <span class="slider-val" id="speedDisplay">120 km/h</span>
+            </div>
+            <input type="range" id="speedSlider" min="60" max="350" value="120" step="5">
+          </div>
+
+          <div class="control-box">
+            <div class="control-header">
+              <label for="driveMode">Aero Dynamics Profile</label>
+            </div>
+            <div class="mode-buttons" id="modeButtons">
+              <button class="mode-btn active" data-mode="range">Range Max</button>
+              <button class="mode-btn" data-mode="balanced">GT Sport</button>
+              <button class="mode-btn" data-mode="track">Corsa Track</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="result-tile">
+            <span class="res-num" id="calcRange">812</span>
+            <span class="res-unit">KM</span>
+            <span class="res-label">Estimated Range</span>
+          </div>
+          <div class="result-tile">
+            <span class="res-num" id="calcDownforce">340</span>
+            <span class="res-unit">KG</span>
+            <span class="res-label">Aero Downforce</span>
+          </div>
+          <div class="result-tile">
+            <span class="res-num" id="calcEfficiency">94.8</span>
+            <span class="res-unit">%</span>
+            <span class="res-label">Inverter Efficiency</span>
+          </div>
+          <div class="result-tile">
+            <span class="res-num" id="calcChargeTime">14</span>
+            <span class="res-unit">MIN</span>
+            <span class="res-label">10-80% Ultra Charge</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Color Customizer -->
+  <section class="customizer-section" id="customizer">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="sub-label">BESPOKE ATELIER</span>
+        <h2>Personalize Your Monocoque</h2>
+        <p>Curated liveries infused with micronized titanium pigments and exposed carbon fiber weave.</p>
+      </div>
+
+      <div class="customizer-tray">
+        <div class="color-palette">
+          <button class="swatch active" data-color="#94a3b8" data-glow="#94a3b8" data-name="Cyber Silver Metallic" style="background:#94a3b8;"></button>
+          <button class="swatch" data-color="#ff5500" data-glow="#ff5500" data-name="Inferno Solar Flare" style="background:#ff5500;"></button>
+          <button class="swatch" data-color="#00e5ff" data-glow="#00e5ff" data-name="Electric Monaco Blue" style="background:#00e5ff;"></button>
+          <button class="swatch" data-color="#18181b" data-glow="#6366f1" data-name="Stealth Carbon Noir" style="background:#18181b;"></button>
+          <button class="swatch" data-color="#10b981" data-glow="#10b981" data-name="Verde Nürburgring" style="background:#10b981;"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Specs Matrix -->
+  <section class="specs-section" id="specs">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="sub-label">ARCHITECTURAL DATA</span>
+        <h2>Engineering Benchmarks</h2>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-header"><i class="fa-solid fa-car-battery"></i> Powertrain</div>
+          <ul>
+            <li><span>Architecture:</span> 920V Silicon Carbide (SiC)</li>
+            <li><span>Battery Pack:</span> 124 kWh Solid-State Hybrid</li>
+            <li><span>Motors:</span> 3x Radial Flux Synch (1F + 2R)</li>
+            <li><span>Peak Torque:</span> 1,750 Nm Instantaneous</li>
+          </ul>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-header"><i class="fa-solid fa-wind"></i> Aerodynamics</div>
+          <ul>
+            <li><span>Drag Coefficient:</span> 0.208 Cd in Sleek Mode</li>
+            <li><span>Active Elements:</span> Dual Underbody Venturi Tunnels</li>
+            <li><span>Rear Wing:</span> Dynamic Airbrake & Drag-Reduction (DRS)</li>
+            <li><span>Downforce Peak:</span> 820 kg @ 280 km/h</li>
+          </ul>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-header"><i class="fa-solid fa-shield-virus"></i> Chassis & Brakes</div>
+          <ul>
+            <li><span>Tub Construction:</span> Dry Pre-Preg Carbon Fiber</li>
+            <li><span>Front Rotors:</span> 420mm Carbon-Ceramic 10-Piston</li>
+            <li><span>Suspension:</span> Pushrod Double-Wishbone Adaptive</li>
+            <li><span>Curb Weight:</span> 1,680 kg Ultra-Lightweight</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserve Modal -->
+  <div class="modal-backdrop" id="reserveModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeReserveBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <span class="brand-sub">APEX ATELIER</span>
+        <h3>Reserve Your Allocation</h3>
+        <p>Deposit: $25,000 USD fully refundable escrow.</p>
+      </div>
+
+      <form id="reserveForm" onsubmit="event.preventDefault(); alert('Allocation request received! Our VIP concierge will contact you within 2 hours.'); document.getElementById('reserveModal').classList.remove('open');">
+        <div class="form-group">
+          <label>Full Legal Name</label>
+          <input type="text" placeholder="Lord / Lady / Dr. Alexander Vance" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="vance@heritage-holdings.com" required>
+        </div>
+        <div class="form-group">
+          <label>Preferred Delivery Hub</label>
+          <select>
+            <option>Zurich Private Client Lounge</option>
+            <option>Monaco Port Hercules Suite</option>
+            <option>Tokyo Ginza Atelier</option>
+            <option>Dubai DIFC Concierge</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-accent btn-lg btn-block">Submit Reservation Dossier</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <div class="brand">APEX <span>MOTORS</span></div>
+        <p>Handcrafted in Graz, Austria. Precision-engineered for limitless velocity.</p>
+      </div>
+      <div class="footer-right">
+        <p>© 2026 APEX Hypercars AG. All rights reserved. Homologation pending.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
